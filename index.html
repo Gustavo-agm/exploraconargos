@@ -110,7 +110,12 @@
   .galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 2px solid rgba(242,193,78,.3);
                  transition: transform .25s ease; }
   .galeria img:hover { transform: scale(1.06) rotate(-2deg); }
-  .argos-bloque p { font-size: .98rem; line-height: 1.55; opacity: .9; }
+  .cuento { text-align: left; }
+  .cuento p { font-size: .98rem; line-height: 1.6; opacity: .92; margin-top: 10px; }
+  .cuento p.etiqueta { text-align: center; margin: 0 0 4px; opacity: 1; font-size: .74rem; line-height: 1.2; }
+  .cuento p:nth-of-type(2)::first-letter { float: left; font-family: "Kalam", cursive; font-size: 2.9rem; line-height: .9;
+                                           margin: 4px 8px 0 0; color: var(--oro); }
+  .cuento p:last-child { font-style: italic; border-left: 3px solid var(--oro); padding-left: 12px; }
 
   footer { margin-top: 34px; font-size: .82rem; opacity: .6; line-height: 1.6; }
   footer em { font-family: "Kalam", cursive; font-style: normal; font-size: 1rem; }
@@ -195,7 +200,15 @@
       <img src="img/argos.png" alt="Argos">
       <img src="img/argos.png" alt="Argos">
     </div>
-    <p>Argos es un perro de verdad y el compañero de este canal. Se llama como el perro de la <em>Odisea</em>: esperó veinte años a que su dueño, Ulises, volviera a casa, y fue el único que lo reconoció. Aquí exploramos el mundo con esa misma curiosidad y esa misma paciencia.</p>
+    <div class="cuento">
+      <p class="etiqueta">Un cuento real</p>
+      <p>Argos nació en un frío diciembre de 2019. De toda su camada, fue el único que sobrevivió.</p>
+      <p>Siendo muy pequeño, un caballo le pisó una patita. Lo revisaron varios veterinarios y todos llegaron a lo mismo: la pata quedaría mal formada y nunca podría caminar bien.</p>
+      <p>Entonces, con apenas dos meses de nacido, llegó a los brazos de mi mamá, Reina Martínez. Ella no se rindió: le daba masajes, lo llevaba al veterinario y lo cuidaba con muchísimo amor. Poco a poco, aquel cachorro empezó a dar pasos más firmes… hasta que un día ya corría.</p>
+      <p>Hoy su patita derecha está un poco desviada hacia la izquierda, como recuerdo de aquella fractura. Pero camina, juega y se divierte como cualquier otro perro.</p>
+      <p>Desde entonces ha sido el compañero de mi hermana y mío. Nos acompañó toda la universidad, en incontables noches de estudio, y ahora que la terminamos sigue a nuestro lado. Cada vez que podemos lo sacamos a pasear: le encanta subir cerros, olfatearlo todo y perderse en la naturaleza. Es un explorador nato, y por eso este canal se llama <strong>Explora con Argos</strong>.</p>
+      <p>¿Y su nombre? Cuando llegó a casa, yo estaba leyendo la <em>Odisea</em>. En ese libro, Odiseo pasa veinte años lejos de su hogar: diez peleando en la guerra de Troya y diez intentando volver. Cuando por fin regresa, disfrazado de mendigo, el único que lo reconoce es su perro fiel, Argos, que lo esperó todo ese tiempo.</p>
+    </div>
   </div>
 
   <footer>
