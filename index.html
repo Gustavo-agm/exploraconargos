@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explora con Argos · Ciencia, historia y misterios en palabras sencillas</title>
+<meta name="description" content="Todos los enlaces de Explora con Argos: YouTube, TikTok, Instagram, Facebook y Threads. Historias reales de ciencia, historia y misterios, con animaciones y en palabras sencillas.">
+<meta property="og:title" content="Explora con Argos">
+<meta property="og:description" content="Historias reales de ciencia, historia y misterios, con animaciones y en palabras sencillas.">
+<meta property="og:image" content="img/ultimo_video.jpg">
+<meta name="theme-color" content="#061a2b">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noche: #061a2b; --mar: #07494f; --crema: #f6efdc; --oro: #f2c14e; --coral: #ff8a65;
+    --tarjeta: rgba(255,255,255,.06); --linea: rgba(255,255,255,.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh; font-family: "Nunito", system-ui, sans-serif; color: var(--crema);
+    background: radial-gradient(120% 80% at 50% 0%, #0b4a55 0%, var(--noche) 60%) fixed;
+    overflow-x: hidden;
+  }
+  /* ---------- Fondo animado ---------- */
+  #cielo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .flotantes { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .flotantes svg { position: absolute; width: 54px; height: 54px; fill: none; stroke: var(--oro);
+                   stroke-width: 1.6; opacity: .16; animation: deriva 22s ease-in-out infinite; }
+  @keyframes deriva {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(18px, -34px) rotate(14deg); }
+  }
+  main { position: relative; z-index: 1; width: 100%; max-width: 520px; margin: 0 auto; padding: 44px 18px 40px; text-align: center; }
+
+  /* ---------- Argos con órbitas ---------- */
+  .heroe { position: relative; width: 190px; height: 190px; margin: 0 auto; }
+  .heroe .foto { position: absolute; inset: 30px; border-radius: 50%; overflow: hidden;
+                 background: linear-gradient(160deg, #0f6b73, #0a3b4d); border: 3px solid var(--oro);
+                 box-shadow: 0 0 0 6px rgba(242,193,78,.12), 0 14px 30px rgba(0,0,0,.45);
+                 animation: flotar 5s ease-in-out infinite; }
+  .heroe .foto img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes flotar { 50% { transform: translateY(-6px); } }
+  .orbita { position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed rgba(242,193,78,.45);
+            animation: girar 18s linear infinite; }
+  .orbita.dos { inset: 12px; border-color: rgba(255,138,101,.4); animation-duration: 11s; animation-direction: reverse; }
+  .orbita::before { content: ""; position: absolute; top: -6px; left: 50%; width: 11px; height: 11px; margin-left: -5px;
+                    border-radius: 50%; background: var(--oro); box-shadow: 0 0 12px var(--oro); }
+  .orbita.dos::before { background: var(--coral); box-shadow: 0 0 12px var(--coral); top: auto; bottom: -6px; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  h1 { font-family: "Kalam", cursive; font-size: 2.5rem; line-height: 1.05; margin-top: 14px; }
+  h1 .chispa { color: var(--oro); font-size: 1.4rem; vertical-align: top; display: inline-block; animation: brillar 2.4s ease-in-out infinite; }
+  @keyframes brillar { 50% { transform: scale(1.35) rotate(20deg); opacity: .6; } }
+  .temas { height: 1.7rem; margin-top: 4px; font-family: "Kalam", cursive; font-size: 1.25rem; color: var(--oro); }
+  .temas span { display: inline-block; animation: entrar .5s ease both; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(8px); } }
+  .bio { font-size: 1.02rem; line-height: 1.5; margin: 14px auto 26px; max-width: 420px; opacity: .9; }
+
+  /* ---------- Secciones ---------- */
+  h2.titulo { font-family: "Kalam", cursive; font-size: 1.55rem; margin: 34px 0 14px; color: var(--crema); }
+  h2.titulo::after { content: ""; display: block; width: 60px; height: 3px; margin: 6px auto 0; border-radius: 3px;
+                     background: linear-gradient(90deg, var(--oro), var(--coral)); }
+  .aparece { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .aparece.visible { opacity: 1; transform: none; }
+
+  .destacado { display: block; text-decoration: none; color: inherit; background: var(--tarjeta);
+               border: 1px solid rgba(242,193,78,.4); border-radius: 20px; overflow: hidden;
+               transition: transform .2s ease, box-shadow .2s ease; }
+  .destacado:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+  .destacado .marco { position: relative; }
+  .destacado img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+  .play { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%;
+          background: rgba(6,26,43,.75); border: 2px solid var(--oro); display: grid; place-items: center;
+          animation: latir 2s ease-in-out infinite; }
+  .play::after { content: ""; border-left: 18px solid var(--oro); border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 5px; }
+  @keyframes latir { 50% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(242,193,78,.12); } }
+  .destacado .info { padding: 12px 16px 14px; text-align: left; }
+  .etiqueta { font-size: .74rem; font-weight: 900; letter-spacing: .1em; color: var(--oro); text-transform: uppercase; }
+  .destacado h3 { font-size: 1.1rem; margin-top: 3px; }
+
+  .enlaces { display: grid; gap: 12px; }
+  .boton { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 16px;
+           background: var(--tarjeta); border: 1px solid var(--linea); color: var(--crema);
+           text-decoration: none; font-weight: 800; font-size: 1.05rem; backdrop-filter: blur(4px);
+           transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+  .boton:hover { transform: translateY(-3px) scale(1.01); background: rgba(255,255,255,.12); border-color: var(--color); }
+  .boton .icono { width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center;
+                  background: var(--color); transition: transform .3s ease; }
+  .boton:hover .icono { transform: rotate(-8deg) scale(1.08); }
+  .boton svg { width: 24px; height: 24px; fill: #fff; }
+  .boton .texto { flex: 1; text-align: left; line-height: 1.2; }
+  .boton small { display: block; font-weight: 600; opacity: .7; font-size: .84rem; }
+  .boton .flecha { opacity: .5; font-size: 1.2rem; transition: transform .2s ease; }
+  .boton:hover .flecha { transform: translateX(4px); opacity: 1; }
+
+  .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .video { text-decoration: none; color: inherit; background: var(--tarjeta); border: 1px solid var(--linea);
+           border-radius: 14px; overflow: hidden; text-align: left; transition: transform .2s ease, border-color .2s ease; }
+  .video:hover { transform: translateY(-3px); border-color: var(--oro); }
+  .video:last-child:nth-child(odd) { grid-column: span 2; }
+  .video img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .video p { padding: 8px 10px 10px; font-size: .86rem; font-weight: 800; line-height: 1.25; }
+  .video small { display: block; font-weight: 600; opacity: .6; font-size: .74rem; margin-bottom: 2px; }
+
+  .argos-bloque { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 20px; padding: 18px; }
+  .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 2px solid rgba(242,193,78,.3);
+                 transition: transform .25s ease; }
+  .galeria img:hover { transform: scale(1.06) rotate(-2deg); }
+  .argos-bloque p { font-size: .98rem; line-height: 1.55; opacity: .9; }
+
+  footer { margin-top: 34px; font-size: .82rem; opacity: .6; line-height: 1.6; }
+  footer em { font-family: "Kalam", cursive; font-style: normal; font-size: 1rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .aparece { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="cielo"></canvas>
+
+<!-- Íconos de ciencia, historia y tecnología que flotan al fondo -->
+<div class="flotantes" aria-hidden="true">
+  <svg style="left:6%;top:12%" viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="20" ry="7"/><ellipse cx="24" cy="24" rx="20" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="7" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="3"/></svg>
+  <svg style="right:7%;top:22%;animation-delay:-6s" viewBox="0 0 48 48"><path d="M4 42 24 8l20 34Z"/><path d="M24 8 30 42M14 25h20"/></svg>
+  <svg style="left:10%;top:55%;animation-delay:-11s" viewBox="0 0 48 48"><path d="M14 6c20 6 0 30 20 36M34 6c-20 6 0 30-20 36M17 14h14M15 24h18M17 34h14"/></svg>
+  <svg style="right:9%;top:66%;animation-delay:-3s" viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/></svg>
+  <svg style="left:44%;top:86%;animation-delay:-15s" viewBox="0 0 48 48"><path d="M12 6h24M12 42h24M14 6c0 12 20 12 20 18S14 30 14 42M34 6c0 12-20 12-20 18s20 6 20 18"/></svg>
+  <svg style="right:30%;top:4%;animation-delay:-8s" viewBox="0 0 48 48"><path d="M8 34 34 14l4 6-26 20ZM26 30l6 12M22 32l-4 10"/><circle cx="38" cy="12" r="3"/></svg>
+  <svg style="left:30%;top:36%;animation-delay:-18s;width:40px;height:40px" viewBox="0 0 48 48"><path d="M4 24c8-12 32-12 40 0-8 12-32 12-40 0Z"/><circle cx="24" cy="24" r="6"/><path d="M24 30v10M20 40c4 2 8 2 8-4"/></svg>
+</div>
+
+<main>
+  <div class="heroe">
+    <div class="orbita"></div>
+    <div class="orbita dos"></div>
+    <div class="foto"><img src="img/argos.png" alt="Argos, el perro que da nombre al canal"></div>
+  </div>
+  <h1>Explora con Argos <span class="chispa">✦</span></h1>
+  <p class="temas" aria-live="polite"><span id="tema">Ciencia</span></p>
+  <p class="bio">Te cuento historias reales de ciencia, del pasado y de los grandes misterios, con dibujos animados y en palabras sencillas. Un video nuevo cada semana.</p>
+
+  <!-- ÚLTIMO VIDEO: actualizar enlace, imagen (img/ultimo_video.jpg) y título con cada estreno -->
+  <a class="destacado aparece" href="https://youtu.be/6tP9Qvzg2GY" target="_blank" rel="noopener">
+    <div class="marco"><img src="img/ultimo_video.jpg" alt="Miniatura del último video"><span class="play"></span></div>
+    <div class="info">
+      <div class="etiqueta">▶ Video más nuevo</div>
+      <h3>El libro que no se puede explicar</h3>
+    </div>
+  </a>
+
+  <h2 class="titulo aparece">Sígueme donde más te guste</h2>
+  <!-- REDES: las 5 confirmadas el 14-dic-2026 -->
+  <nav class="enlaces">
+    <a class="boton aparece" style="--color:#ff0033" href="https://www.youtube.com/@ExploraconArgos" target="_blank" rel="noopener">
+      <span class="icono"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg></span><span class="texto">YouTube<small>Los videos completos</small></span><span class="flecha">→</span>
+    </a>
+    <a class="boton aparece" style="--color:#111" href="https://www.tiktok.com/@explora.con.argos" target="_blank" rel="noopener">
+      <span class="icono"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg></span><span class="texto">TikTok<small>Videos cortos, en partes</small></span><span class="flecha">→</span>
+    </a>
+    <a class="boton aparece" style="--color:#d62976" href="https://www.instagram.com/exploraconargos" target="_blank" rel="noopener">
+      <span class="icono"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></span><span class="texto">Instagram<small>Reels y fotos de Argos</small></span><span class="flecha">→</span>
+    </a>
+    <a class="boton aparece" style="--color:#1877f2" href="https://www.facebook.com/exploraconargos" target="_blank" rel="noopener">
+      <span class="icono"><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></span><span class="texto">Facebook<small>Reels y comunidad</small></span><span class="flecha">→</span>
+    </a>
+    <a class="boton aparece" style="--color:#2b2b2b" href="https://www.threads.com/@exploraconargos" target="_blank" rel="noopener">
+      <span class="icono"><svg viewBox="0 0 24 24"><path d="M17.7 11.1c-.1 0-.2-.1-.3-.1-.2-3.2-1.9-5-4.8-5-1.7 0-3.2.7-4.1 2.1l1.6 1.1c.7-1 1.7-1.2 2.5-1.2 1 0 1.7.3 2.2.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.2-4.3 1.7-4.2 3.9.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7 1-1.7 1.1-2.9.7.4 1.2 1 1.5 1.6.5 1.2.5 3.1-1.1 4.7-1.4 1.4-3 2-5.5 2-2.7 0-4.8-.9-6.2-2.6C5.9 17.4 5.2 15 5.2 12s.7-5.4 2-7c1.4-1.7 3.5-2.6 6.2-2.6 2.8 0 4.9.9 6.3 2.6.7.8 1.2 1.9 1.6 3.1l1.9-.5c-.4-1.5-1.1-2.8-2-3.9C19.4 1.6 16.8.5 13.4.5h-.1C10 .5 7.4 1.6 5.7 3.7 4.1 5.6 3.3 8.4 3.3 12s.8 6.4 2.4 8.3c1.7 2.1 4.3 3.2 7.6 3.2h.1c2.9 0 5-.8 6.7-2.5 2.3-2.3 2.2-5.1 1.5-6.8-.6-1.3-1.7-2.3-3.1-2.9zm-5 4.7c-1.2.1-2.4-.5-2.5-1.5 0-.8.6-1.6 2.3-1.7h.6c.6 0 1.2.1 1.7.2-.2 2.5-1.3 2.9-2.1 3z"/></svg></span><span class="texto">Threads<small>Datos rápidos para leer</small></span><span class="flecha">→</span>
+    </a>
+    <a class="boton aparece" style="--color:#0f8a7e" href="mailto:exploraconargos@gmail.com">
+      <span class="icono"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.6-8-5.6ZM5.2 7 12 11.8 18.8 7H5.2Z"/></svg></span><span class="texto">Escríbeme<small>Ideas, preguntas o colaboraciones</small></span><span class="flecha">→</span>
+    </a>
+  </nav>
+
+  <h2 class="titulo aparece">Todos los videos</h2>
+  <!-- VIDEOS: agregar una tarjeta por estreno (imagen en img/videos/) -->
+  <div class="videos">
+    <a class="video aparece" href="https://youtu.be/6tP9Qvzg2GY" target="_blank" rel="noopener"><img src="img/videos/tao.jpg" alt=""><p><small>Filosofía</small>El libro que no se puede explicar</p></a>
+    <a class="video aparece" href="https://youtu.be/Y3Q3UJ4ssAU" target="_blank" rel="noopener"><img src="img/videos/nudo.jpg" alt=""><p><small>Matemáticas</small>El nudo infinito tiene una trampa</p></a>
+    <a class="video aparece" href="https://youtu.be/lRd_5Nfhj2E" target="_blank" rel="noopener"><img src="img/videos/uroboros.jpg" alt=""><p><small>Mitos</small>La serpiente que se devora a sí misma</p></a>
+    <a class="video aparece" href="https://youtu.be/zKXYuZG7CCg" target="_blank" rel="noopener"><img src="img/videos/horus.jpg" alt=""><p><small>Historia</small>El infinito escondido en el Ojo de Horus</p></a>
+    <a class="video aparece" href="https://youtu.be/N8GkAFT5PKk" target="_blank" rel="noopener"><img src="img/videos/pulpo.jpg" alt=""><p><small>Ciencia</small>¿Existen extraterrestres en el mar?</p></a>
+  </div>
+
+  <h2 class="titulo aparece">¿Quién es Argos?</h2>
+  <!-- ARGOS: fotos reales en img/argos/ (se cambian por las del usuario) -->
+  <div class="argos-bloque aparece">
+    <div class="galeria" id="galeria">
+      <img src="img/argos.png" alt="Argos">
+      <img src="img/argos.png" alt="Argos">
+      <img src="img/argos.png" alt="Argos">
+    </div>
+    <p>Argos es un perro de verdad y el compañero de este canal. Se llama como el perro de la <em>Odisea</em>: esperó veinte años a que su dueño, Ulises, volviera a casa, y fue el único que lo reconoció. Aquí exploramos el mundo con esa misma curiosidad y esa misma paciencia.</p>
+  </div>
+
+  <footer>
+    Hecho con curiosidad, café y un perro al lado.<br>
+    <em>© Explora con Argos</em>
+  </footer>
+</main>
+
+<script>
+  // Temas que van cambiando bajo el nombre
+  const temas = ["Ciencia", "Historia", "Misterios", "Filosofía", "Matemáticas", "Mitos"];
+  let i = 0; const t = document.getElementById("tema");
+  setInterval(() => { i = (i + 1) % temas.length; t.textContent = temas[i];
+    t.style.animation = "none"; t.offsetHeight; t.style.animation = ""; }, 2200);
+
+  // Tarjetas que aparecen al bajar
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".aparece").forEach((el, k) => { el.style.transitionDelay = (k % 6) * 60 + "ms"; obs.observe(el); });
+
+  // Cielo: estrellas que titilan y se unen en constelaciones
+  const c = document.getElementById("cielo"), g = c.getContext("2d");
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, puntos = [];
+  function medir() {
+    W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio;
+    const n = Math.min(90, Math.round(innerWidth * innerHeight / 14000));
+    puntos = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .15 * devicePixelRatio, vy: (Math.random() - .5) * .15 * devicePixelRatio,
+      r: (Math.random() * 1.4 + .4) * devicePixelRatio, f: Math.random() * 6.28 }));
+  }
+  function dibujar(tiempo) {
+    g.clearRect(0, 0, W, H);
+    const lim = 110 * devicePixelRatio;
+    for (let a = 0; a < puntos.length; a++) {
+      const p = puntos[a];
+      if (!quieto) { p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H; }
+      for (let b = a + 1; b < puntos.length; b++) {
+        const q = puntos[b], d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < lim) { g.strokeStyle = `rgba(242,193,78,${.18 * (1 - d / lim)})`; g.lineWidth = devicePixelRatio * .7;
+          g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke(); }
+      }
+      const brillo = .55 + .45 * Math.sin(tiempo / 700 + p.f);
+      g.fillStyle = `rgba(246,239,220,${brillo})`; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.28); g.fill();
+    }
+    if (!quieto) requestAnimationFrame(dibujar);
+  }
+  addEventListener("resize", medir); medir(); requestAnimationFrame(dibujar);
+</script>
+</body>
+</html>
