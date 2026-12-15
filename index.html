@@ -110,6 +110,8 @@
   .galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 2px solid rgba(242,193,78,.3);
                  transition: transform .25s ease; }
   .galeria img:hover { transform: scale(1.06) rotate(-2deg); }
+  .galeria figure { margin: 0; }
+  .galeria figcaption { font-family: "Kalam", cursive; font-size: .85rem; color: var(--oro); margin-top: 4px; }
   .cuento { text-align: left; }
   .cuento p { font-size: .98rem; line-height: 1.6; opacity: .92; margin-top: 10px; }
   .cuento p.etiqueta { text-align: center; margin: 0 0 4px; opacity: 1; font-size: .74rem; line-height: 1.2; }
@@ -196,9 +198,9 @@
   <!-- ARGOS: fotos reales en img/argos/ (se cambian por las del usuario) -->
   <div class="argos-bloque aparece">
     <div class="galeria" id="galeria">
-      <img src="img/argos.png" alt="Argos">
-      <img src="img/argos.png" alt="Argos">
-      <img src="img/argos.png" alt="Argos">
+      <figure><img src="img/argos/cachorro.jpg" alt="Argos de cachorro, con dos meses" loading="lazy"><figcaption>De cachorro</figcaption></figure>
+      <figure><img src="img/argos/pasto.jpg" alt="Argos sonriendo entre el pasto alto" loading="lazy"><figcaption>Entre el pasto</figcaption></figure>
+      <figure><img src="img/argos/bosque.jpg" alt="Argos sentado en el bosque, junto a un pino" loading="lazy"><figcaption>Explorando el bosque</figcaption></figure>
     </div>
     <div class="cuento">
       <p class="etiqueta">Un cuento real</p>
